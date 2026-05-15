@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Executor Strange | Free Fire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeIn 0.7s ease both; }
+        .slide-up { animation: slideUp 0.5s ease both; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(147, 51, 234, 0.5); border-radius: 4px; }
+        input:focus { outline: none; }
+        .tab-btn.active { background: rgba(147, 51, 234, 0.3); border-color: #a855f7; color: #fff; }
+        .subtab-btn.active { background: #7b2ff7; color: #fff; border-color: #a855f7; }
+    </style>
+</head>
+<body class="min-h-screen bg-[#050508] text-white font-sans selection:bg-purple-500/30 overflow-x-hidden">
+
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[20%] w-[60%] h-[40%] bg-purple-900/20 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-[-5%] right-[10%] w-[40%] h-[30%] bg-blue-900/10 blur-[100px] rounded-full"></div>
+    </div>
+
+    <main class="relative z-10 max-w-lg mx-auto px-4 py-12">
+        <!-- Tela de Missões -->
+        <div id="missionsScreen" class="space-y-8">
+            <div class="text-center space-y-2">
+                <h1 class="text-3xl font-black italic tracking-tighter uppercase">Executor <span class="text-purple-500">Strange</span></h1>
+                <p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Obter chave de acesso</p>
+            </div>
+            <div class="bg-[#0d0d12] border border-white/10 rounded-3xl p-6 space-y-4 shadow-2xl">
+                <div class="text-center pb-4 border-b border-white/5">
+                    <p class="text-xs font-bold text-purple-400 uppercase tracking-widest">Conclui as acções e desbloqueia o conteúdo</p>
+                </div>
+                <div class="space-y-3" id="missionsContainer"></div>
+                <div class="pt-4 space-y-4">
+                    <div class="flex justify-between items-center px-2">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Progresso: <span id="progressText">0/3</span></span>
+                        <div class="w-32 h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div id="progressBar" class="h-full bg-purple-600 transition-all duration-500" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <button id="btnUnlock" disabled class="w-full py-4 rounded-2xl flex items-center justify-center gap-3 font-black uppercase text-sm tracking-tighter transition-all bg-white/5 text-gray-600 border border-white/5 cursor-not-allowed" onclick="unlockContent()">
+                        <svg id="unlockIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Desbloquear Conteúdo
+                    </button>
+                </div>
+            </div>
+            <div class="text-[10px] text-gray-500 text-center px-8 leading-relaxed">Apoia o criador: o conteúdo é oferecido gratuitamente graças às acções de envolvimento acima.</div>
+        </div>
+
+        <!-- Tela Principal -->
+        <div id="mainScreen" class="hidden flex flex-col h-[85vh]">
+            <!-- Navegação por abas (5 abas) -->
+            <div class="flex gap-1 mb-6 bg-[#0d0d12] border border-white/10 rounded-2xl p-1 flex-wrap">
+                <button class="tab-btn active flex-1 py-3 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all" data-tab="metodos">Métodos</button>
+                <button class="tab-btn flex-1 py-3 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all" data-tab="influenciadores">Influên.</button>
+                <button class="tab-btn flex-1 py-3 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all" data-tab="sensi">Sensi</button>
+                <button class="tab-btn flex-1 py-3 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all" data-tab="huds">HUDs</button>
+                <button class="tab-btn flex-1 py-3 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all" data-tab="ia">IA</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto custom-scrollbar">
+                <!-- Aba Métodos -->
+                <div id="tab-metodos" class="space-y-4">
+                    <h2 class="text-xl font-black italic uppercase border-l-4 border-purple-600 pl-4">Métodos Secretos</h2>
+                    <div class="grid gap-3">
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🔥 Método da Meia Lua</h3><p class="text-sm text-gray-400 mt-1">Puxe a sensi formando um arco rápido para acertar headshots em movimento.</p></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">⚡ Capa Turbo</h3><p class="text-sm text-gray-400 mt-1">Use a combinação agachar + levantar + abrir capa em 0,3s para confundir o inimigo.</p></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🎯 Headshot Garantido</h3><p class="text-sm text-gray-400 mt-1">Aponte para o peito e dê um micro deslize para cima com a sensi calibrada em 92%.</p></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">📱 Redução de Delay</h3><p class="text-sm text-gray-400 mt-1">Ative "Forçar 4x MSAA" e "Desativar sobreposições HW" nas opções do desenvolvedor.</p></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🏃 Movimentação Ranked</h3><p class="text-sm text-gray-400 mt-1">Alterne entre agachar e pular enquanto atira para quebrar a hitbox.</p></div>
+                    </div>
+                </div>
+
+                <!-- Aba Influenciadores -->
+                <div id="tab-influenciadores" class="hidden space-y-4">
+                    <h2 class="text-xl font-black italic uppercase border-l-4 border-purple-600 pl-4">Sensi dos Influencers 2026</h2>
+                    <div class="grid gap-3">
+                        <div class="bg-[#0d0d12] border border-purple-500/30 rounded-2xl p-4"><h3 class="font-bold text-purple-400">👑 Nobru</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 100%</p><p><span class="text-white font-bold">Red Dot:</span> 92%</p><p><span class="text-white font-bold">2x:</span> 88%</p><p><span class="text-white font-bold">4x:</span> 80%</p><p><span class="text-white font-bold">Olhadinha:</span> 70%</p><p><span class="text-white font-bold">DPI:</span> 600</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🔥 Cerol</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 96%</p><p><span class="text-white font-bold">Red Dot:</span> 90%</p><p><span class="text-white font-bold">2x:</span> 85%</p><p><span class="text-white font-bold">4x:</span> 78%</p><p><span class="text-white font-bold">Olhadinha:</span> 65%</p><p><span class="text-white font-bold">DPI:</span> 800</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">💀 Level Up 007</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 98%</p><p><span class="text-white font-bold">Red Dot:</span> 95%</p><p><span class="text-white font-bold">2x:</span> 90%</p><p><span class="text-white font-bold">4x:</span> 82%</p><p><span class="text-white font-bold">Olhadinha:</span> 75%</p><p><span class="text-white font-bold">DPI:</span> 700</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">⚡ Piuzinho</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 94%</p><p><span class="text-white font-bold">Red Dot:</span> 88%</p><p><span class="text-white font-bold">2x:</span> 83%</p><p><span class="text-white font-bold">4x:</span> 76%</p><p><span class="text-white font-bold">Olhadinha:</span> 68%</p><p><span class="text-white font-bold">DPI:</span> 750</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🎮 Ezequiel</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 90%</p><p><span class="text-white font-bold">Red Dot:</span> 85%</p><p><span class="text-white font-bold">2x:</span> 80%</p><p><span class="text-white font-bold">4x:</span> 74%</p><p><span class="text-white font-bold">Olhadinha:</span> 62%</p><p><span class="text-white font-bold">DPI:</span> 650</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🏆 Bops</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 97%</p><p><span class="text-white font-bold">Red Dot:</span> 93%</p><p><span class="text-white font-bold">2x:</span> 89%</p><p><span class="text-white font-bold">4x:</span> 81%</p><p><span class="text-white font-bold">Olhadinha:</span> 73%</p><p><span class="text-white font-bold">DPI:</span> 720</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">💜 Syaz</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 92%</p><p><span class="text-white font-bold">Red Dot:</span> 87%</p><p><span class="text-white font-bold">2x:</span> 82%</p><p><span class="text-white font-bold">4x:</span> 75%</p><p><span class="text-white font-bold">Olhadinha:</span> 66%</p><p><span class="text-white font-bold">DPI:</span> 680</p></div></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">🌟 Ruan</h3><div class="text-xs text-gray-400 mt-2 space-y-1"><p><span class="text-white font-bold">Geral:</span> 99%</p><p><span class="text-white font-bold">Red Dot:</span> 96%</p><p><span class="text-white font-bold">2x:</span> 91%</p><p><span class="text-white font-bold">4x:</span> 84%</p><p><span class="text-white font-bold">Olhadinha:</span> 78%</p><p><span class="text-white font-bold">DPI:</span> 780</p></div></div>
+                    </div>
+                </div>
+
+                <!-- Aba Sensi (com sub-abas Android/iOS) -->
+                <div id="tab-sensi" class="hidden space-y-4">
+                    <h2 class="text-xl font-black italic uppercase border-l-4 border-purple-600 pl-4">Sensi Atualizada 2026</h2>
+                    <!-- Sub-abas Android / iOS -->
+                    <div class="flex gap-2 bg-[#0d0d12] border border-white/10 rounded-xl p-1">
+                        <button class="subtab-btn active flex-1 py-2 text-xs font-bold uppercase tracking-widest rounded-lg transition-all" data-subtab="android">Android</button>
+                        <button class="subtab-btn flex-1 py-2 text-xs font-bold uppercase tracking-widest rounded-lg transition-all" data-subtab="ios">iOS</button>
+                    </div>
+                    <!-- Conteúdo Android -->
+                    <div id="subtab-android" class="space-y-4">
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">⚙️ Configuração Base (DPI 633)</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li>• <span class="text-white font-bold">DPI:</span> O valor indicado é <span class="text-purple-400 font-bold">633</span>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">🖱️ Velocidade do Ponteiro</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li>• <span class="text-white font-bold">Sensi baixa:</span> Deixe no <span class="text-purple-400">máximo</span>.</li>
+                                <li>• <span class="text-white font-bold">Sensi média:</span> No máximo, <span class="text-purple-400">recuando duas casas</span>.</li>
+                                <li>• <span class="text-white font-bold">Sensi alta:</span> Na <span class="text-purple-400">metade</span>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-purple-500/30 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">🎯 Sensibilidade COM DPI</h3>
+                            <div class="text-xs text-gray-400 space-y-1">
+                                <p>• <span class="text-white font-bold">Geral:</span> 153</p>
+                                <p>• <span class="text-white font-bold">Ponto Vermelho:</span> 100</p>
+                                <p>• <span class="text-white font-bold">Mira 2x:</span> 153</p>
+                                <p>• <span class="text-white font-bold">Mira 4x:</span> 145</p>
+                                <p>• <span class="text-white font-bold">AWM:</span> 53</p>
+                                <p>• <span class="text-white font-bold">Olhadinha:</span> 100</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">📱 Sensibilidade SEM DPI</h3>
+                            <div class="text-xs text-gray-400 space-y-1">
+                                <p>• <span class="text-white font-bold">Geral:</span> 171</p>
+                                <p>• <span class="text-white font-bold">Ponto Vermelho:</span> 179</p>
+                                <p>• <span class="text-white font-bold">Mira 2x:</span> 160</p>
+                                <p>• <span class="text-white font-bold">Mira 4x:</span> 163</p>
+                                <p>• <span class="text-white font-bold">AWM:</span> 71</p>
+                                <p>• <span class="text-white font-bold">Olhadinha:</span> 100</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">🚀 Melhorias de Desempenho</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li>• <span class="text-white font-bold">Animações (Opções do desenvolvedor):</span> Desative todas as três opções de animação.</li>
+                                <li>• <span class="text-white font-bold">Cursor do mouse grande:</span> Ative essa opção nas configurações de acessibilidade.</li>
+                                <li>• <span class="text-white font-bold">Tamanho da fonte:</span> Ajuste para o mínimo se você deseja ganhar mais sensibilidade no sistema.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Conteúdo iOS -->
+                    <div id="subtab-ios" class="hidden space-y-4">
+                        <div class="bg-[#0d0d12] border border-purple-500/30 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">⚡ Sensibilidade Alta</h3>
+                            <p class="text-xs text-gray-500 mb-2">Ideal para quem prefere puxadas mais rápidas</p>
+                            <div class="text-xs text-gray-400 space-y-1">
+                                <p>• <span class="text-white font-bold">Geral:</span> 191</p>
+                                <p>• <span class="text-white font-bold">Ponto Vermelho:</span> 194</p>
+                                <p>• <span class="text-white font-bold">Mira 2x:</span> 174</p>
+                                <p>• <span class="text-white font-bold">Mira 4x:</span> 175</p>
+                                <p>• <span class="text-white font-bold">AWM:</span> 166</p>
+                                <p>• <span class="text-white font-bold">Botão de Câmera Livre:</span> 200</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">🎯 Sensibilidade Média</h3>
+                            <p class="text-xs text-gray-500 mb-2">Recomendada para modelos como 14/15 Pro Max</p>
+                            <div class="text-xs text-gray-400 space-y-1">
+                                <p>• <span class="text-white font-bold">Geral:</span> 126</p>
+                                <p>• <span class="text-white font-bold">Ponto Vermelho:</span> 126</p>
+                                <p>• <span class="text-white font-bold">Mira 2x:</span> 126</p>
+                                <p>• <span class="text-white font-bold">Mira 4x:</span> 131</p>
+                                <p>• <span class="text-white font-bold">AWM:</span> 139</p>
+                                <p>• <span class="text-white font-bold">Botão de Câmera Livre:</span> 130</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">🐢 Sensibilidade Baixa</h3>
+                            <div class="text-xs text-gray-400 space-y-1">
+                                <p>• <span class="text-white font-bold">Geral:</span> 100</p>
+                                <p>• <span class="text-white font-bold">Ponto Vermelho:</span> 99</p>
+                                <p>• <span class="text-white font-bold">Mira 2x:</span> 89</p>
+                                <p>• <span class="text-white font-bold">Mira 4x:</span> 86</p>
+                                <p>• <span class="text-white font-bold">AWM:</span> 84</p>
+                                <p>• <span class="text-white font-bold">Botão de Câmera Livre:</span> 96</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-5">
+                            <h3 class="font-bold text-purple-400 text-lg mb-3">💡 Dicas Adicionais</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li>• <span class="text-white font-bold">Botão de Atirar:</span> O criador sugere o tamanho <span class="text-purple-400">76</span> ou <span class="text-purple-400">62</span>, posicionados mais abaixo na tela para facilitar o movimento de "subir capa".</li>
+                                <li>• <span class="text-white font-bold">Configurações do iPhone:</span> Ajuste o <span class="text-purple-400">Toque Tátil (rápido)</span> e a <span class="text-purple-400">Velocidade do Cursor (111)</span> no controle assistivo para obter o melhor resultado.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aba HUDs -->
+                <div id="tab-huds" class="hidden space-y-4">
+                    <h2 class="text-xl font-black italic uppercase border-l-4 border-purple-600 pl-4">Códigos de HUD</h2>
+                    <div class="grid gap-3">
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">📱 HUD 2 Dedos</h3><p class="text-xs text-gray-400 mt-1 mb-3">Ideal para jogadores iniciantes ou celulares com tela pequena.</p><button onclick="copyHUD('#FFHUDT6O3jaN+Gf9Po7eO')" class="w-full py-2 bg-purple-600/20 border border-purple-500/30 rounded-xl text-xs font-bold text-purple-400 hover:bg-purple-600/40 transition-all">Copiar Código</button></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">📱 HUD 3 Dedos</h3><p class="text-xs text-gray-400 mt-1 mb-3">Equilíbrio entre visibilidade e controle, usado por muitos pro players.</p><button onclick="copyHUD('#FFHUDT6O3jo4SAiBPo7eP')" class="w-full py-2 bg-purple-600/20 border border-purple-500/30 rounded-xl text-xs font-bold text-purple-400 hover:bg-purple-600/40 transition-all">Copiar Código</button></div>
+                        <div class="bg-[#0d0d12] border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-purple-400">📱 HUD 4 Dedos</h3><p class="text-xs text-gray-400 mt-1 mb-3">Para máxima performance, todos os botões acessíveis simultaneamente.</p><button onclick="copyHUD('#FFHUDT6O3jB+BPqRPo7eP')" class="w-full py-2 bg-purple-600/20 border border-purple-500/30 rounded-xl text-xs font-bold text-purple-400 hover:bg-purple-600/40 transition-all">Copiar Código</button></div>
+                    </div>
+                </div>
+
+                <!-- Aba IA -->
+                <div id="tab-ia" class="hidden flex flex-col h-full">
+                    <div class="p-4 border-b border-purple-500/20 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(147,51,234,0.5)]"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                        <div><h2 class="text-sm font-black italic uppercase">Strange AI</h2><div class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div><span class="text-[10px] font-bold text-green-500 uppercase tracking-widest">Online</span></div></div>
+                    </div>
+                    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar"></div>
+                    <div id="typingIndicator" class="hidden px-4 pb-2 flex items-center gap-2 text-[10px] text-purple-500 font-bold uppercase"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-spin"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>A gerar Sensi...</div>
+                    <div class="p-4 bg-black/40 border-t border-white/10"><div class="relative"><input id="chatInput" type="text" placeholder="Qual é o teu telemóvel, lenda?" class="w-full bg-[#1a1a24] border border-white/10 rounded-2xl py-4 pl-5 pr-14 text-sm focus:border-purple-500 transition-all placeholder:text-gray-600" onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()" class="absolute right-2 top-1/2 -translate-y-1/2 p-3 text-purple-500 hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="fixed bottom-4 w-full text-center text-[10px] text-gray-600 uppercase tracking-widest opacity-50 z-0">Distribuído por StrangKingiz7 - Tu jogas, nós optimizamos</footer>
+
+    <script>
+        const CONFIG = { tiktokProfile: "https://www.tiktok.com/@strangkingjz7", tiktokVideo: "https://vt.tiktok.com/ZSx87JVjV/", discord: "https://discord.gg/J4eHt7wBE", appId: "strange-system-v1" };
+        const GEMINI_API_KEY = "AIzaSyCWFYJBSIsOUskr25nnlQ_v7M8hIYu8Ujo";
+        let missions = { follow: { status: 'idle', count: 0, required: 1, timer: 0 }, like: { status: 'idle', count: 0, required: 3, timer: 0 }, discord: { status: 'idle', count: 0, required: 1, timer: 0 } };
+        let isDesbloqueado = false;
+        let chatMessages = [];
+
+        document.addEventListener('DOMContentLoaded', () => { renderMissionButtons(); setupTabs(); setupSubTabs(); });
+
+        setInterval(() => {
+            let changed = false;
+            ['follow', 'like', 'discord'].forEach(key => { if (missions[key].timer > 0) { missions[key].timer -= 1; changed = true; if (missions[key].timer === 0) { if (key === 'like' && missions[key].count < missions[key].required) missions[key].status = 'idle'; else missions[key].status = 'completed'; } } });
+            if (changed) { renderMissionButtons(); checkDesbloqueio(); }
+        }, 1000);
+
+        function startMission(type) {
+            if (missions[type].status === 'completed' || missions[type].status === 'waiting') return;
+            let url = ""; if (type === 'follow') url = CONFIG.tiktokProfile; else if (type === 'like') url = CONFIG.tiktokVideo; else if (type === 'discord') url = CONFIG.discord;
+            if (url) { const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; document.body.appendChild(link); link.click(); document.body.removeChild(link); }
+            if (type === 'follow') { missions.follow.status = 'waiting'; missions.follow.timer = 30; } else if (type === 'like') { missions.like.count += 1; missions.like.status = 'waiting'; missions.like.timer = 15; } else if (type === 'discord') { missions.discord.status = 'waiting'; missions.discord.timer = 5; }
+            renderMissionButtons();
+        }
+
+        function renderMissionButtons() {
+            const container = document.getElementById('missionsContainer'); if (!container) return;
+            const types = ['follow', 'like', 'discord']; const labels = ['SEGUE NO TIKTOK', 'GOSTA DE VÍDEOS', 'ENTRA NO DISCORD'];
+            const icons = [
+                `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>`,
+                `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+                `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
+            ];
+            container.innerHTML = types.map((type, i) => {
+                const m = missions[type]; const isCompleted = m.status === 'completed'; const isWaiting = m.status === 'waiting';
+                let statusHTML; if (isCompleted) statusHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`; else if (isWaiting) statusHTML = `<span class="text-xs font-mono font-bold bg-white/10 px-2 py-1 rounded-md">${m.timer}s</span>`; else statusHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-600"><polyline points="9 18 15 12 9 6"/></svg>`;
+                const labelText = type === 'like' ? `GOSTA DE VÍDEOS (${m.count}/${m.required})` : labels[i];
+                return `<button onclick="startMission('${type}')" ${isCompleted || isWaiting ? 'disabled' : ''} class="w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${isCompleted ? 'bg-green-500/10 border-green-500/30 text-green-500' : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 active:scale-95'}"><div class="flex items-center gap-4"><div class="${isCompleted ? 'text-green-500' : 'text-purple-500'}">${icons[i]}</div><span class="text-xs font-bold uppercase tracking-tight">${labelText}</span></div><div class="flex items-center">${statusHTML}</div></button>`;
+            }).join('');
+            const progress = types.filter(t => missions[t].status === 'completed').length;
+            document.getElementById('progressText').textContent = `${progress}/3`;
+            document.getElementById('progressBar').style.width = `${(progress/3)*100}%`;
+        }
+
+        function checkDesbloqueio() {
+            if (missions.follow.status === 'completed' && missions.like.status === 'completed' && missions.discord.status === 'completed') {
+                if (!isDesbloqueado) { isDesbloqueado = true; const btn = document.getElementById('btnUnlock'); btn.disabled = false; btn.className = "w-full py-4 rounded-2xl flex items-center justify-center gap-3 font-black uppercase text-sm tracking-tighter transition-all bg-purple-600 text-white shadow-[0_0_20px_rgba(147,51,234,0.4)] hover:scale-[1.02]"; document.getElementById('unlockIcon').outerHTML = `<svg id="unlockIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`; }
+            }
+        }
+
+        function unlockContent() { if (!isDesbloqueado) return; document.getElementById('missionsScreen').classList.add('hidden'); document.getElementById('mainScreen').classList.remove('hidden'); initChat(); }
+
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => { tab.addEventListener('click', () => { tabs.forEach(t => t.classList.remove('active')); tab.classList.add('active'); const target = tab.dataset.tab; ['metodos', 'influenciadores', 'sensi', 'huds', 'ia'].forEach(id => { document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target); }); }); });
+        }
+
+        function setupSubTabs() {
+            const subTabs = document.querySelectorAll('.subtab-btn');
+            subTabs.forEach(btn => { btn.addEventListener('click', () => { subTabs.forEach(b => b.classList.remove('active')); btn.classList.add('active'); const target = btn.dataset.subtab; document.getElementById('subtab-android').classList.toggle('hidden', target !== 'android'); document.getElementById('subtab-ios').classList.toggle('hidden', target !== 'ios'); }); });
+        }
+
+        function copyHUD(code) { navigator.clipboard.writeText(code).then(() => alert('✅ Código HUD copiado! Cole no jogo em Config > HUD > Importar.')).catch(() => prompt('Copie o código manualmente:', code)); }
+
+        function initChat() { chatMessages = [{ role: 'ai', text: "ACESSO LIBERADO! 😈\n\nSou a Strange AI. Manda o modelo do teu telemóvel que eu vou-te passar a SENSI DO REI AGORA." }]; renderChat(); }
+
+        function renderChat() { const container = document.getElementById('chatMessages'); if (!container) return; container.innerHTML = chatMessages.map(m => { const bubbleClass = m.role === 'user' ? 'bg-purple-600 text-white rounded-tr-none shadow-lg ml-auto' : 'bg-[#0d0d12] border border-white/10 text-gray-200 rounded-tl-none'; const alignClass = m.role === 'user' ? 'justify-end' : 'justify-start'; return `<div class="flex ${alignClass}"><div class="max-w-[85%] p-4 rounded-2xl text-sm ${bubbleClass}">${m.text.split('\n').map(line => `<p class="${line.trim()===''?'h-2':''}">${line}</p>`).join('')}</div></div>`; }).join(''); container.scrollTop = container.scrollHeight; }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput'); const text = input.value.trim();
+            if (!text || !document.getElementById('typingIndicator').classList.contains('hidden')) return;
+            if (!GEMINI_API_KEY) { alert('⚠️ Insira sua chave da API Gemini no código (variável GEMINI_API_KEY).'); return; }
+            input.value = ''; chatMessages.push({ role: 'user', text }); renderChat();
+            document.getElementById('typingIndicator').classList.remove('hidden');
+            const systemPrompt = `És a STRANGE AI, especialista em Free Fire. Gera sensibilidades detalhadas com: Geral, Red Dot, 2x, 4x, Olhadinha, DPI, Velocidade do ponteiro, Escala de animação e dica de puxada. Usa emojis 🔥🎯😈. Responde em português de forma confiante.`;
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ contents:[{ parts:[{ text }] }], systemInstruction:{ parts:[{ text:systemPrompt }] } }) });
+                const data = await response.json(); const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Erro ao gerar sensi. Tente novamente."; chatMessages.push({ role:'ai', text:aiText });
+            } catch (err) { chatMessages.push({ role:'ai', text:"Erro na ligação. Verifique sua internet." }); }
+            finally { document.getElementById('typingIndicator').classList.add('hidden'); renderChat(); }
+        }
+
+        renderMissionButtons();
+    </script>
+</body>
+</html>
